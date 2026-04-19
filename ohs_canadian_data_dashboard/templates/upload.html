@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canadian OHS Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 20px 48px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        .message-box {
+            background: #f0fff4;
+            border: 1px solid #9fd5a8;
+            color: #1f5e2e;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .error-box {
+            background: #fff4f4;
+            border: 1px solid #e0b4b4;
+            color: #8a1f1f;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .button-row {
+            margin-top: 20px;
+        }
+
+        .button-link {
+            display: inline-block;
+            background: #0b57d0;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button-link:hover {
+            background: #0948ad;
+        }
+
+        .info-list {
+            padding-left: 18px;
+            line-height: 1.7;
+        }
+
+        .muted {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="card">
+            <h1>Canadian OHS Dashboard</h1>
+            <p>
+                This project presents analysis of a processed Canadian Occupational Health and Safety
+                survey dataset stored in SQLite.
+            </p>
+            <p>
+                The dashboard highlights hazard exposure burden, injury risk, work ability, stress,
+                sleep, health, reported incident types, and occupation-level risk patterns.
+            </p>
+            <div class="button-row">
+                <a class="button-link" href="{% url 'dashboard' %}">Open Dashboard</a>
+            </div>
+        </section>
+
+        {% if message %}
+            <div class="message-box">
+                <strong>{{ message }}</strong>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error-box">
+                <strong>{{ error }}</strong>
+            </div>
+        {% endif %}
+
+        <section class="card">
+            <h2>Project Scope</h2>
+            <ul class="info-list">
+                <li>Uses a preprocessed OHS survey dataset already loaded into SQLite</li>
+                <li>Generates chart-based findings from cleaned and derived backend fields</li>
+                <li>Focuses on exposure burden, injury, wellbeing, and occupation-level patterns</li>
+                <li>Presents the results through a read-only dashboard interface</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Data and Backend Notes</h2>
+            <p class="muted">
+                The dataset used by this dashboard has already been validated, cleaned, stored in SQLite,
+                and checked with backend inspection queries. This page is intended as a project entry page,
+                not a file-upload workflow.
+            </p>
+        </section>
+    </div>
+</body>
+</html>

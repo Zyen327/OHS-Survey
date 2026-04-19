@@ -1,0 +1,96 @@
+CHART INVENTORY NOTES
+
+Chart 1:
+Title: How Heavy Workers’ Total Hazard Exposure Is
+Main SQLite fields used:
+- valid_qd1_item_count
+- missing_qd1_item_count
+- qd1_is_usable_for_burden
+- total_exposure_burden
+Main purpose: Show how cumulative hazard exposure is distributed across workers with usable Q_D1 data.
+Main takeaway: Hazard exposure is not evenly distributed, and a meaningful share of workers fall into higher cumulative burden ranges.
+
+Chart 2:
+Title: How Many Different Hazards Workers Face Regularly
+Main SQLite fields used:
+- qd1_is_usable_for_burden
+- monthly_or_more_hazard_count
+- hazard_count_bucket
+Main purpose: Show how many different hazard types workers face at least monthly.
+Main takeaway: Many workers are dealing with multiple recurring hazards, not just one isolated exposure.
+
+Chart 3:
+Title: Injury Rate at Low, Medium, and High Exposure Levels
+Main SQLite fields used:
+- qd1_is_usable_for_burden
+- has_valid_qg2
+- exposure_burden_tier
+- injury_indicator
+Main purpose: Compare injury rates across hazard burden tiers.
+Main takeaway: Injury risk rises sharply as exposure burden increases.
+
+Chart 4:
+Title: Hazard Exposure and Ability to Keep Doing the Job
+Main SQLite fields used:
+- has_usable_qd1
+- has_valid_qh4
+- q_h4_cleaned
+- future_work_ability_group
+- future_work_risk_flag
+- exposure_burden_tier
+Main purpose: Show how future work-ability outlook changes across burden tiers.
+Main takeaway: Higher burden is linked to weaker confidence about being able to continue in the job.
+
+Chart 5:
+Title: Stress Levels at Different Hazard Exposure Levels
+Main SQLite fields used:
+- has_usable_qd1
+- has_valid_qa3
+- q_a3_cleaned
+- high_stress_group
+- high_stress_flag
+- exposure_burden_tier
+Main purpose: Show how reported stress patterns change across burden tiers.
+Main takeaway: Higher burden is associated with a more stressful work experience.
+
+Chart 6:
+Title: Sleep Patterns of Workers in High-Exposure Jobs
+Main SQLite fields used:
+- has_usable_qd1
+- has_valid_qe2
+- q_e2_cleaned
+- short_sleep_group
+- short_sleep_flag
+- exposure_burden_tier
+Main purpose: Compare shorter sleep versus adequate/longer sleep among high-exposure workers.
+Main takeaway: Shorter sleep is common enough among high-burden workers to be treated as part of the OHS impact story.
+
+Chart 7:
+Title: Overall Health at Different Hazard Exposure Levels
+Main SQLite fields used:
+- has_usable_qd1
+- has_valid_qa1
+- q_a1_cleaned
+- q_a1_order
+- exposure_burden_tier
+Main purpose: Show how the overall health profile changes across burden tiers.
+Main takeaway: Higher hazard burden appears linked to a weaker overall self-rated health profile.
+
+Chart 8:
+Title: Most Common Types of Reported Injury or Incident Events
+Main SQLite fields used:
+- has_valid_qf3
+- q_f3_cleaned
+Main purpose: Show the most common detailed injury or incident event types in the valid Q_F3 subset.
+Main takeaway: Overexertion-related events, contact events, and falls appear among the most common reported event types.
+
+Chart 9:
+Title: Which Occupations Have the Highest Exposure and Injury Risk
+Main SQLite fields used:
+- noc2d_description_cleaned
+- has_usable_qd1
+- total_exposure_burden
+- has_valid_qg2
+- injury_indicator
+Main purpose: Compare occupations by average exposure burden and injury risk.
+Main takeaway: Risk is concentrated in specific job groups, especially some trade, transport, equipment, and health-support occupations.

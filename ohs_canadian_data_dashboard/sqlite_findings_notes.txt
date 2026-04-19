@@ -1,0 +1,65 @@
+SQLITE FINDINGS NOTES
+
+1. Occupation-Level Findings
+
+Occupation: Maintenance and equipment operation trades
+Valid rows: 68
+Average exposure burden: 28.66
+Injured rows: 61
+Injury rate percent: 89.71
+Why it stands out: Very high exposure burden and very high injury rate.
+
+Occupation: Industrial, electrical and construction trades
+Valid rows: 102
+Average exposure burden: 25.32
+Injured rows: 90
+Injury rate percent: 88.24
+Why it stands out: High exposure burden with a very high injury rate and a strong number of valid rows.
+
+Occupation: Transport and heavy equipment operation and related occupations
+Valid rows: 94
+Average exposure burden: 19.72
+Injured rows: 69
+Injury rate percent: 73.4
+Why it stands out: Strong exposure burden and high injury rate across a solid number of valid rows.
+
+Occupation: Assisting occupations in support of health services
+Valid rows: 55
+Average exposure burden: 18.58
+Injured rows: 43
+Injury rate percent: 78.18
+Why it stands out: Moderate-to-high exposure burden with a very high injury rate.
+
+Occupation: Technical occupations in health
+Valid rows: 59
+Average exposure burden: 17.95
+Injured rows: 43
+Injury rate percent: 72.88
+Why it stands out: A notable health-related occupation group with high injury rate and elevated exposure burden.
+
+
+2. Injury Rate by Exposure Burden Tier
+
+Exposure burden tier: Low
+Valid rows: 1466
+Injured rows: 159
+Injury rate percent: 10.85
+Why it matters: This shows the injury rate for workers in the lowest exposure burden group.
+
+Exposure burden tier: Medium-Low
+Valid rows: 1044
+Injured rows: 280
+Injury rate percent: 26.82
+Why it matters: This shows the injury rate rises compared with the low exposure group.
+
+Exposure burden tier: Medium-High
+Valid rows: 1288
+Injured rows: 667
+Injury rate percent: 51.79
+Why it matters: This shows injury risk becomes much higher as exposure burden increases.
+
+Exposure burden tier: High
+Valid rows: 1193
+Injured rows: 936
+Injury rate percent: 78.46
+Why it matters: This is the strongest evidence that the highest exposure burden group has the highest injury risk.

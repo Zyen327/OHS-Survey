@@ -1,0 +1,5 @@
+1. Workers in higher exposure burden tiers have much higher injury rates than workers in lower exposure burden tiers.
+
+2. Several occupation groups, especially maintenance, construction, transport, and some health-support roles, show both high exposure burden and high injury rates.
+
+3. The SQLite validation checks show that the imported data, derived burden fields, grouped fields, and key dashboard-support values are behaving consistently on the clean import.

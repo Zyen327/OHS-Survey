@@ -1,0 +1,82 @@
+BACKEND FLOW NOTES
+
+1. Input
+- The user uploads the CSV file through the Django upload page.
+
+2. Validation
+- The backend checks that a file exists.
+- The backend checks that the file is a CSV.
+- The backend reads the CSV header.
+- The backend verifies that the required columns exist.
+
+3. Import tracking
+- A DatasetUpload record is created in SQLite.
+- This record stores the filename, processing status, and row counts.
+
+4. Row loading
+- The CSV is read into row dictionaries.
+- Each row is processed one at a time for cleaning and derived-field logic.
+
+5. Cleaning and derivation
+- Q_D1 responses are cleaned and scored.
+- Q_D1 values are used to calculate:
+  - valid_qd1_item_count
+  - missing_qd1_item_count
+  - qd1_is_usable_for_burden
+  - total_exposure_burden
+  - monthly_or_more_hazard_count
+  - hazard_count_bucket
+- Q_G2 is cleaned into:
+  - q_g2_cleaned
+  - injury_indicator
+  - has_valid_qg2
+- Q_H4 is cleaned into:
+  - q_h4_cleaned
+  - future_work_ability_group
+  - future_work_risk_flag
+  - has_valid_qh4
+- Q_A3 is cleaned into:
+  - q_a3_cleaned
+  - high_stress_group
+  - high_stress_flag
+  - has_valid_qa3
+- Q_E2 is cleaned into:
+  - q_e2_cleaned
+  - short_sleep_group
+  - short_sleep_flag
+  - has_valid_qe2
+- Q_A1 is cleaned into:
+  - q_a1_cleaned
+  - q_a1_order
+  - has_valid_qa1
+- Q_F3 is cleaned into:
+  - q_f3_cleaned
+  - has_valid_qf3
+- Occupation text is cleaned into:
+  - noc2d_description_cleaned
+
+6. SQLite storage
+- Cleaned and derived values are inserted into dashboard_workerrecord.
+- Upload summary values are stored in dashboard_datasetupload.
+
+7. Burden tier assignment
+- After import, usable rows are ordered by total_exposure_burden.
+- Quartile-based tiers are assigned:
+  - Low
+  - Medium-Low
+  - Medium-High
+  - High
+
+8. Chart data preparation
+- The backend reads SQLite data from dashboard_workerrecord.
+- Chart-specific functions group, count, average, or summarize the needed fields.
+- These functions return chart-ready labels and values.
+
+9. Chart generation
+- Matplotlib uses the prepared chart data.
+- Chart images are saved into the media/charts folder.
+
+10. Dashboard output
+- The dashboard view loads the latest processed upload.
+- It generates the 9 chart outputs.
+- The dashboard template displays the final chart images to the user.

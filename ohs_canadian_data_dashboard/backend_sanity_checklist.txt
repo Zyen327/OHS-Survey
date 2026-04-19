@@ -1,0 +1,12 @@
+BACKEND SANITY CHECKLIST
+
+1. The CSV upload succeeds without errors.
+2. The latest upload is recorded in dashboard_datasetupload.
+3. The correct number of worker rows is inserted into dashboard_workerrecord.
+4. The burden-related derived fields are populated consistently.
+5. The grouped fields for injury, sleep, health, stress, work ability, and Q_F3 are populated consistently.
+6. The SQLite inspection queries run successfully.
+7. The SQLite findings notes match the actual query results.
+8. The chart inventory notes match the actual 9-chart scope.
+9. The backend flow notes match the actual backend logic.
+10. The dashboard loads and shows all 9 charts.
